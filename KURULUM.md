@@ -15,21 +15,23 @@ Site statiktir; GitHub Pages dosyaları doğrudan branch'ten yayınlar.
 npm run serve        # http://localhost:8080
 ```
 
+### Testler
+
+```bash
+npm install && npx playwright install chromium
+npm test
+```
+
 ## Özelleştirme
 
 | Ne | Nerede |
 | --- | --- |
-| Metinler (daktilo satırları, roller, neofetch, paneller) | `index.html` ve `js/app.js` başındaki sabitler |
-| Linkler | `js/app.js` → `LINKS` |
-| Teknoloji yığını | `js/app.js` → `STACK` (yeni ikon için `tools/build-icons.mjs` → `npm run build:icons`) |
-| Globe şehirleri, yaylar ve rota listesi | `js/globe.js` → `HOME`, `CITIES`, `CROSS` |
+| Metinler, tablo, notlar, linkler | `index.html` |
 | Renkler | `css/style.css` → `:root` |
-| Dünya dokusu | `tools/make-earth-texture.py` |
+| Fontlar | `tools/build-fonts.py` |
+
+Metni değiştirdikten sonra `test/site.test.mjs` içindeki `SHEET` listesini de güncelle.
 
 ## Kaynaklar ve lisanslar
 
-- [globe.gl](https://github.com/vasturiano/globe.gl) (three.js tabanlı), MIT: `vendor/LICENSE-globe.gl.txt`
-- Dünya dokuları: NASA Blue Marble ve Black Marble (kamu malı), three-globe paketi aracılığıyla
-- JetBrains Mono ve Orbitron fontları, SIL OFL 1.1: `fonts/LICENSE-*.txt`
-- Marka ikonları: [simple-icons](https://simpleicons.org) (CC0). Windows ve LinkedIn ikonları
-  jenerik olarak elle çizildi.
+- Barlow Condensed, DM Mono ve Caveat fontları, SIL OFL 1.1: `fonts/LICENSE-*.txt`

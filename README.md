@@ -4,22 +4,21 @@
 
 ## Site (repo kökü)
 
-Tamamen statik bir site: derleme adımı, workflow ya da API çağrısı yok. Navy / cyan / altın HUD
-teması kullanır.
+Tamamen statik tek sayfa: derleme adımı, workflow ya da API çağrısı yok. Sayfa mavi bir teknik
+resim paftasıdır (blueprint) ve açılırken kendini çizer.
 
-- **Profile:** Kod yağmuru, decode efektli "KΛZIM ΛNIL ΛYDIN", daktilo satırları,
-  "Follow the white rabbit" satırında zıplayan beyaz tavşan, neofetch terminali ve teknoloji yığını.
-- **Network:** Sürüklenebilir, otomatik dönen 3B WebGL dünya. Gece ışıkları, cyan atmosfer ve
-  Ordu'dan dünyaya parlayan yaylar içerir. Rota listesinden bir şehre tıklayınca globe oraya döner.
-- **Links:** GitHub, LinkedIn, Medium ve 16 dilde "merhaba".
+- **View A:** Dış hatlarıyla yazılmış isim ve ölçü çizgisinde roller.
+- **Fig. 1:** Think → Design → Build → Ship → Learn süreç akışı; bir nokta döngüyü dolaşır.
+- **Bill of materials:** Teknoloji yığını tablosu ve yanında beyaz tavşan (Fig. 2).
+- **General notes ve antet:** Kısa notlar; antette LinkedIn, Medium ve GitHub linkleri.
 
 | Dosya | İçerik |
 | --- | --- |
-| `index.html`, `css/style.css` | Sayfa ve tema |
-| `js/app.js` | Sekmeler, animasyonlar, metinler, rota listesi |
-| `js/globe.js` | WebGL globe (şehirler, yaylar) |
-| `vendor/`, `img/`, `fonts/` | globe.gl, dünya dokusu, fontlar |
-| `tools/` | İkon ve doku üreticileri |
+| `index.html` | Sayfanın bütün içeriği |
+| `css/style.css` | Görünüm, telefon düzeni ve animasyonlar |
+| `js/app.js` | Ekranın altında kalan bölümü, görünür olduğunda bir kez daha çizdirir |
+| `fonts/`, `img/` | Sayfanın kendi fontları ve site ikonu |
+| `test/`, `tools/` | Tarayıcı testleri ve font üreticisi |
 
 ## GitHub profil README'si (`github-profile/`)
 
