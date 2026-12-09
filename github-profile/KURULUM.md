@@ -1,59 +1,54 @@
 # Profil sayfası kurulumu
 
-Bu klasör, `kazimanilaydin` GitHub profilinin README'si için hazırlandı. GitHub profil
-sayfası yalnızca **`kazimanilaydin/kazimanilaydin`** reposundaki `README.md`'yi gösterir; bu
-yüzden dosyaların o repoya taşınması gerekiyor.
+Bu klasör, `kazimanilaydin` GitHub profilinin README'sini üretir: bir teknik resim paftası
+(blueprint) olarak çizilmiş, kendini çizen animasyonlu bir SVG ve altında üç tıklanabilir sekme.
+Sayfa tamamen statiktir; workflow, token ya da API çağrısı yoktur.
 
-## 1. Dosyaları profil reposuna kopyala
+GitHub profil sayfası yalnızca **`kazimanilaydin/kazimanilaydin`** reposundaki `README.md`'yi
+gösterir; bu yüzden çıktının o repoya taşınması gerekir.
 
-Şunları `kazimanilaydin/kazimanilaydin` reposunun köküne kopyala (eski README'nin yerine):
+## Profil reposuna kopyala
+
+`kazimanilaydin/kazimanilaydin` reposunun köküne, eski README'nin yerine şunları koy:
 
 ```
 README.md
-assets/            (header, hakkımda, stack, footer, butonlar, fontlar)
-data/land-dots.json
-scripts/
-.github/workflows/profile.yml
-package.json
-.gitignore
+assets/sheet.svg
+assets/ref-linkedin.svg
+assets/ref-medium.svg
+assets/ref-website.svg
 ```
 
-`KURULUM.md` dosyasını kopyalaman gerekmez.
+Başka dosya gerekmez: fontlar SVG'lerin içine gömülüdür. `scripts/`, `test/` ve
+`assets/fonts/` yalnızca çıktıyı yeniden üretmek içindir ve burada kalabilir.
 
-## 2. Canlı kartları üret
+## İçeriği değiştirme
 
-Globe dashboard'u ve contribution snake bir GitHub Action ile üretilir ve
-`output` branch'ine yazılır. README bu branch'teki dosyaları gösterir.
+Paftadaki bütün metinler `scripts/lib/content.mjs` dosyasındadır: isim, roller, kurşun kalem
+notları, süreç adımları, malzeme listesi, genel notlar, başlık bloğu ve referanslar.
 
-1. Dosyaları `main` (ya da `master`) branch'ine push et. Workflow otomatikle çalışır.
-   İstersen **Actions → Profile cards → Run workflow** ile elle de başlatabilirsin.
-2. Workflow `output` branch'ini oluşturamazsa: **Settings → Actions → General →
-   Workflow permissions** altında **Read and write permissions** seçeneğini aç.
-3. Workflow her 6 saatte bir çalışıp istatistikleri tazeler.
+```bash
+npm install
+npm test
+npm run build     # README.md ve assets/*.svg dosyalarını yeniden yazar
+```
 
-İlk çalıştırma bitene kadar README'deki dashboard ve snake görselleri boş
-görünür; bu normaldir.
-
-## Özelleştirme
-
-| Ne                          | Nerede                                                                 |
-| --------------------------- | ---------------------------------------------------------------------- |
-| Header, hakkımda, stack metni | `scripts/build-assets.mjs` dosyasının başındaki sabitler, ardından `npm install && npm run build:assets` |
-| Repo kartları (isteğe bağlı) | `.github/workflows/profile.yml` içinde `FEATURED_REPOS` → `output/repo-<isim>.svg` |
-| Gizlenecek diller           | `HIDE_LANGUAGES` (varsayılan: `Jupyter Notebook`)                      |
-| Globe'daki şehirler / yaylar | `scripts/lib/globe.mjs` içindeki `HOME` ve `DESTINATIONS`              |
-| Renk paleti                 | `scripts/lib/theme.mjs` içindeki `C`                                    |
-
-Token olmadan tasarımı denemek için: `npm run preview` (örnek verilerle `preview/` klasörüne yazar).
+- Fazla içerik önce görünümler arasındaki boşluğu kullanır; pafta ancak boşluk bitince uzar.
+- Malzeme listesindeki uzun satırlar hücre içinde alt satıra geçer.
+- Yerine sığmayan bir metin (çok uzun bir isim, başlık, referans etiketi ya da not) derlemeyi
+  durdurur ve hangi metnin sığmadığını söyler.
+- Gömülü fontlarda bulunmayan bir karakter de derlemeyi durdurur. Karakter kümesini
+  genişletmek için `scripts/build-fonts.py` dosyasına bak.
 
 ## Nasıl çalışıyor?
 
-GitHub README'leri JavaScript çalıştırmaz. Bu yüzden her şey animasyonlu SVG olarak üretilir:
+GitHub README'leri JavaScript ve stil çalıştırmaz; görseller de dışarıdan hiçbir şey
+yükleyemez. Bu yüzden:
 
-- **Dönen globe:** Her kara noktası, dönerken ekranda bir elips çizer. Tüm noktalar tek bir
-  CSS keyframe'ini paylaşır; boylam yalnızca animasyon gecikmesini belirler. Ön/arka yüz
-  görünürlüğü enleme göre gruplanır.
-- **Yaylar:** Her yayın şekli dönüşün 45 adımı için önceden hesaplanır ve SMIL ile morph
-  edilir. Globe'un arkasına geçen kısım ufuk çizgisine sabitlenir.
-- **Fontlar** (JetBrains Mono, Orbitron; SIL OFL) SVG'lerin içine gömülüdür. Böylece her
-  tarayıcıda aynı görünür.
+- **`assets/sheet.svg`** paftanın tamamıdır. Açıldığında kendini çizer, sonra süreç döngüsünde
+  bir jeton dolaşmaya devam eder. Animasyon çalışmasa bile bitmiş çizim görünür.
+- **`assets/ref-*.svg`** paftanın altındaki sekmelerdir. Bir görselin içindeki yazılar link
+  olamadığı için her referans ayrı, tıklanabilir bir görseldir. Paftanın kendisi siteye gider.
+- **Fontlar** (Barlow Condensed, DM Mono, Caveat; SIL OFL 1.1) yalnızca gereken karakterlere
+  indirilip SVG'lerin içine gömülür. Lisanslar `assets/fonts/` klasöründedir.
+- İşletim sisteminde "hareketi azalt" seçiliyse animasyonlar durur.

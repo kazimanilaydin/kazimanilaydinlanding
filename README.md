@@ -23,7 +23,8 @@ teması kullanır.
 
 ## GitHub profil README'si (`github-profile/`)
 
-`kazimanilaydin/kazimanilaydin` reposu için animasyonlu SVG profil. JS içermeyen dönen globe
-dashboard'unu da kapsar. Kurulumu için `github-profile/KURULUM.md` dosyasına bak.
+`kazimanilaydin/kazimanilaydin` reposu için teknik resim paftası (blueprint) biçiminde, kendini
+çizen animasyonlu SVG profil. Tamamen statiktir. Kurulumu için `github-profile/KURULUM.md`
+dosyasına bak.
 
 Kurulum adımları: [KURULUM.md](KURULUM.md)
